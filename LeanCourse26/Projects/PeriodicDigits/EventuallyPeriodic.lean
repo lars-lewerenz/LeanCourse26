@@ -21,5 +21,12 @@ namespace PeriodicDigits
 def EventuallyPeriodic {α : Type*} (a : ℕ → α) : Prop :=
   ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, a (n + N + p) = a (n + N)
 
+theorem EventuallyPeriodic.const {α : Type*} (c : α) : EventuallyPeriodic (fun _ : ℕ => c) := by
+  unfold EventuallyPeriodic
+  use 0, 1 -- N = 0, p = 1
+  constructor
+  · norm_num
+  · intro n
+    rfl
 
 end PeriodicDigits
