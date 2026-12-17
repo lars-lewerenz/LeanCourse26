@@ -29,4 +29,13 @@ theorem EventuallyPeriodic.const {α : Type*} (c : α) : EventuallyPeriodic (fun
   · intro n
     rfl
 
+theorem EventuallyPeriodic.map {α β : Type*} {a : ℕ → α} (ha : EventuallyPeriodic a) (f : α → β) : EventuallyPeriodic (f ∘ a) := by
+  unfold EventuallyPeriodic at ha ⊢
+  obtain ⟨N, p, hp, hn⟩ := ha
+  use N, p
+  constructor
+  · exact hp
+  · intro n
+    simp [hn]
+
 end PeriodicDigits
