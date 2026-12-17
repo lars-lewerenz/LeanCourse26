@@ -1,0 +1,23 @@
+import Mathlib
+
+/-!
+# Eventually periodic sequences
+
+Sequences `ℕ → α` with values in an arbitrary type `α`. No real numbers in this file.
+
+Planned contents:
+
+1. The definition of an eventually periodic sequence.
+2. A constant sequence is eventually periodic.
+3. If `a` is eventually periodic and `f` is any function, then `f ∘ a` is eventually periodic.
+4. Dropping the first `k` terms of an eventually periodic sequence gives an eventually periodic
+   sequence.
+5. If `α` is finite and `a (n + 1) = F (a n)` for some function `F`, then `a` is eventually
+   periodic (pigeonhole).
+-/
+
+namespace PeriodicDigits
+
+-- Definitions and lemmas go here.
+
+end PeriodicDigits
