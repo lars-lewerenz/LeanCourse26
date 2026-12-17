@@ -18,6 +18,8 @@ Planned contents:
 
 namespace PeriodicDigits
 
--- Definitions and lemmas go here.
+def EventuallyPeriodic {α : Type*} (a : ℕ → α) : Prop :=
+  ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, a (n + N + p) = a (n + N)
+
 
 end PeriodicDigits
