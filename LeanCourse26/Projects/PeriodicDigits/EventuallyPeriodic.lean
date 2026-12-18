@@ -38,4 +38,13 @@ theorem EventuallyPeriodic.map {α β : Type*} {a : ℕ → α} (ha : Eventually
   · intro n
     simp [hn]
 
+theorem EventuallyPeriodic.drop {α : Type*} {a : ℕ → α} (ha : EventuallyPeriodic a) (k : ℕ) : EventuallyPeriodic (fun n : ℕ => a (n + k)) := by
+  unfold EventuallyPeriodic at ha ⊢
+  obtain ⟨N, p, hp, hn⟩ := ha
+  use N, p
+  constructor
+  · exact hp
+  · intro n
+    simpa [Nat.add_left_comm, Nat.add_comm] using hn (n + k)
+
 end PeriodicDigits
