@@ -49,7 +49,7 @@ theorem EventuallyPeriodic.drop {α : Type*} {a : ℕ → α} (ha : EventuallyPe
   · intro n
     simpa [Nat.add_left_comm, Nat.add_comm] using hn (n + k)
 
-theorem EventuallyPeriodic.of_repeated_state {α : Type*} {a : ℕ → α} (F : α → α)
+theorem EventuallyPeriodic.of_repeated_state {α : Type*} {a : ℕ → α} {F : α → α}
     (ha : ∀ n : ℕ, a (n + 1) = F (a n)) (hip : ∃ i p : ℕ, p > 0 ∧ a (i + p) = a i) :
     EventuallyPeriodic a := by
   unfold EventuallyPeriodic
@@ -68,5 +68,26 @@ theorem EventuallyPeriodic.of_repeated_state {α : Type*} {a : ℕ → α} (F : 
       rw [hnp, hni]
       rw [ha, ha]
       rw [ih]
+
+theorem EventuallyPeriodic.of_finite_state {α : Type*} [Finite α] {a : ℕ → α} {F : α → α}
+    (h : ∀ n : ℕ, a (n + 1) = F (a n)) :
+    EventuallyPeriodic a := by
+  apply EventuallyPeriodic.of_repeated_state h
+  obtain ⟨i, j, hij, ha⟩ := Finite.exists_ne_map_eq_of_infinite a
+  rcases lt_or_gt_of_ne hij with hlt | hgt
+  · use i, j - i
+    simp
+    constructor
+    · exact hlt
+    · have heq : i + (j - i) = j := by omega
+      rw [heq]
+      exact ha.symm
+  · use j, i - j
+    simp
+    constructor
+    · exact hgt
+    · have heq : j + (i - j) = i := by omega
+      rw [heq]
+      exact ha
 
 end PeriodicDigits
