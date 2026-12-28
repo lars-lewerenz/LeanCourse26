@@ -33,4 +33,8 @@ theorem ofDigits_mul_one_sub_inv_pow {b : ℕ} {d : ℕ → Fin b} {p : ℕ} (h 
   rw [funex] at hsplit
   linear_combination hsplit
 
+theorem rational_ofDigits_of_periodic {b : ℕ} (hb : b > 1) {d : ℕ → Fin b} {p : ℕ} (hp : p > 0)
+    (h : ∀ n : ℕ, d (n + p) = d n) : ∃ q : ℚ, (q : ℝ) = Real.ofDigits d := by
+  sorry
+
 end PeriodicDigits
