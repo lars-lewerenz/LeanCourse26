@@ -29,7 +29,8 @@ theorem EventuallyPeriodic.const {α : Type*} (c : α) : EventuallyPeriodic (fun
   · intro n
     rfl
 
-theorem EventuallyPeriodic.map {α β : Type*} {a : ℕ → α} (ha : EventuallyPeriodic a) (f : α → β) : EventuallyPeriodic (f ∘ a) := by
+theorem EventuallyPeriodic.map {α β : Type*} {a : ℕ → α} (ha : EventuallyPeriodic a) (f : α → β) :
+    EventuallyPeriodic (f ∘ a) := by
   unfold EventuallyPeriodic at ha ⊢
   obtain ⟨N, p, hp, hn⟩ := ha
   use N, p
@@ -38,7 +39,8 @@ theorem EventuallyPeriodic.map {α β : Type*} {a : ℕ → α} (ha : Eventually
   · intro n
     simp [hn]
 
-theorem EventuallyPeriodic.drop {α : Type*} {a : ℕ → α} (ha : EventuallyPeriodic a) (k : ℕ) : EventuallyPeriodic (fun n : ℕ => a (n + k)) := by
+theorem EventuallyPeriodic.drop {α : Type*} {a : ℕ → α} (ha : EventuallyPeriodic a) (k : ℕ) :
+    EventuallyPeriodic (fun n : ℕ => a (n + k)) := by
   unfold EventuallyPeriodic at ha ⊢
   obtain ⟨N, p, hp, hn⟩ := ha
   use N, p
@@ -46,5 +48,25 @@ theorem EventuallyPeriodic.drop {α : Type*} {a : ℕ → α} (ha : EventuallyPe
   · exact hp
   · intro n
     simpa [Nat.add_left_comm, Nat.add_comm] using hn (n + k)
+
+theorem EventuallyPeriodic.of_repeated_state {α : Type*} {a : ℕ → α} (F : α → α)
+    (ha : ∀ n : ℕ, a (n + 1) = F (a n)) (hip : ∃ i p : ℕ, p > 0 ∧ a (i + p) = a i) :
+    EventuallyPeriodic a := by
+  unfold EventuallyPeriodic
+  obtain ⟨i, hi⟩ := hip
+  obtain ⟨p, hp⟩ := hi
+  obtain ⟨hp0, hap⟩ := hp
+  use i, p
+  constructor
+  · exact hp0
+  · intro n
+    induction n with
+    | zero => simp [hap]
+    | succ n ih =>
+      have hnp : (n + 1) + i + p = (n + i + p) + 1 := by omega
+      have hni : (n + 1) + i = (n + i) + 1 := by omega
+      rw [hnp, hni]
+      rw [ha, ha]
+      rw [ih]
 
 end PeriodicDigits
