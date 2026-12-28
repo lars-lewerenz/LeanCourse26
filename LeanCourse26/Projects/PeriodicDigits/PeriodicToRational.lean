@@ -24,7 +24,13 @@ theorem rational_sum_ofDigitsTerm {b : ℕ} (d : ℕ → Fin b) (n : ℕ) :
   push_cast
   rfl
 
-
--- Definitions and lemmas go here.
+theorem ofDigits_mul_one_sub_inv_pow {b : ℕ} {d : ℕ → Fin b} {p : ℕ} (h : ∀n : ℕ, d (n + p) = d n) :
+    Real.ofDigits d * (1 - ((b : ℝ) ^ p)⁻¹) = ∑ i ∈ Finset.range p, Real.ofDigitsTerm d i := by
+  have hsplit := Real.ofDigits_eq_sum_add_ofDigits d p
+  have funex : (fun x ↦ d (x + p)) = d := by
+    funext x
+    rw [h]
+  rw [funex] at hsplit
+  linear_combination hsplit
 
 end PeriodicDigits
