@@ -35,6 +35,27 @@ theorem ofDigits_mul_one_sub_inv_pow {b : ℕ} {d : ℕ → Fin b} {p : ℕ} (h 
 
 theorem rational_ofDigits_of_periodic {b : ℕ} (hb : b > 1) {d : ℕ → Fin b} {p : ℕ} (hp : p > 0)
     (h : ∀ n : ℕ, d (n + p) = d n) : ∃ q : ℚ, (q : ℝ) = Real.ofDigits d := by
-  sorry
+  obtain ⟨s, hs⟩ := rational_sum_ofDigitsTerm d p
+  have hperiod := ofDigits_mul_one_sub_inv_pow h
+  rw [← hs] at hperiod
+  use s / (1 - ((b : ℚ)^p)⁻¹)
+  push_cast
+  rw [← hperiod]
+  have hbppos : 1 < (b : ℝ)^p := by
+    apply one_lt_pow₀
+    · exact_mod_cast hb
+    · omega
+  have hbinvone : ((b : ℝ)^p)⁻¹ < 1 := by
+    apply inv_lt_one_of_one_lt₀
+    exact hbppos
+  have honebpinvpos : 0 < 1 - ((b : ℝ)^p)⁻¹ := by
+    apply sub_pos.mpr
+    exact hbinvone
+  apply mul_div_cancel_right₀
+  apply ne_of_gt
+  exact honebpinvpos
+
+
+
 
 end PeriodicDigits
