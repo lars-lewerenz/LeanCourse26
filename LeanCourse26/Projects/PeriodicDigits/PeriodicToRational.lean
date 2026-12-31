@@ -72,6 +72,4 @@ theorem rational_ofDigits_of_eventuallyPeriodic {b : ℕ} (hb : b > 1) {d : ℕ 
   rw [hs, ht]
   apply (Real.ofDigits_eq_sum_add_ofDigits d N).symm
 
-
-
 end PeriodicDigits
