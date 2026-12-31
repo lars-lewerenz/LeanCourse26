@@ -55,6 +55,22 @@ theorem rational_ofDigits_of_periodic {b : ℕ} (hb : b > 1) {d : ℕ → Fin b}
   apply ne_of_gt
   exact honebpinvpos
 
+theorem rational_ofDigits_of_eventuallyPeriodic {b : ℕ} (hb : b > 1) {d : ℕ → Fin b}
+    (hd: EventuallyPeriodic d) : ∃ q : ℚ, (q : ℝ) = Real.ofDigits d := by
+  obtain ⟨N, p, hp, hperiod⟩ := hd
+  let e : ℕ → Fin b := fun n ↦ d (n + N)
+  have he : ∀ n : ℕ, e (n + p) = e n := by
+    intro n
+    calc e (n + p) = d (n + p + N) := by rfl
+      _ = d (n + N + p) := by rw [Nat.add_right_comm]
+      _ = d (n + N) := by apply hperiod
+      _ = e n := by rfl
+  obtain ⟨s, hs⟩ := rational_sum_ofDigitsTerm d N
+  obtain ⟨t, ht⟩ := rational_ofDigits_of_periodic hb hp he
+  use s + ((b : ℚ)^N)⁻¹ * t
+  push_cast
+  rw [hs, ht]
+  apply (Real.ofDigits_eq_sum_add_ofDigits d N).symm
 
 
 
